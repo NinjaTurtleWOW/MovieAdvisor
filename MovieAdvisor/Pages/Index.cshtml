@@ -1,0 +1,36 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Совет на сегодня";
+}
+
+<div class="text-center">
+    <h1 class="display-4">Советчик фильмов 🎬</h1>
+    <p>Не знаете, что посмотреть? Попробуйте это:</p>
+
+    @if (Model.MovieOfTheDay != null)
+    {
+        <div style="margin-top: 30px; padding: 20px; border: 1px solid #ccc; border-radius: 10px; background-color: #f9f9f9;">
+            <h2>🎥 @Model.MovieOfTheDay.Title</h2>
+            <p><strong>Год:</strong> @Model.MovieOfTheDay.Year</p>
+            <p><strong>Жанр:</strong> @Model.MovieOfTheDay.Genre</p>
+
+            @* НОВАЯ КНОПКА *@
+            <form method="post" style="margin-top: 15px;">
+                <input type="hidden" name="title" value="@Model.MovieOfTheDay.Title" />
+                <input type="hidden" name="year" value="@Model.MovieOfTheDay.Year" />
+                <input type="hidden" name="genre" value="@Model.MovieOfTheDay.Genre" />
+                <button type="submit" asp-page-handler="AddToFavorites"
+                        style="background-color: #ffd700; border: none; padding: 10px 20px;
+                               border-radius: 5px; cursor: pointer; font-size: 16px;">
+                    ⭐ Добавить в избранное
+                </button>
+            </form>
+        </div>
+        <p style="margin-top: 30px;">Обновите страницу, чтобы получить новый совет!</p>
+    }
+    else
+    {
+        <p>Сегодня фильмов нет :(</p>
+    }
+</div>

@@ -1,0 +1,46 @@
+﻿@page
+@model MovieAdvisor.Pages.Favorites.IndexModel
+@{
+    ViewData["Title"] = "Моё избранное";
+}
+
+<h1>⭐ Моё избранное</h1>
+
+@if (Model.FavoriteMovies.Count == 0)
+{
+    <div style="text-align: center; margin-top: 50px; color: #666;">
+        <h3>Здесь пока пусто :(</h3>
+        <p>Перейдите на главную страницу и добавляйте фильмы в избранное!</p>
+        <a asp-page="/Index" style="display: inline-block; margin-top: 20px;
+           padding: 10px 20px; background-color: #007bff; color: white;
+           text-decoration: none; border-radius: 5px;">
+            На главную
+        </a>
+    </div>
+}
+else
+{
+    <div style="display: grid; gap: 20px; margin-top: 30px;">
+        @foreach (var movie in Model.FavoriteMovies)
+        {
+            <div style="padding: 20px; border: 1px solid #ddd; border-radius: 10px;
+                        background-color: white; box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+                        display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                    <h3 style="margin: 0 0 10px 0;">@movie.Title</h3>
+                    <p style="margin: 5px 0; color: #666;">
+                        <strong>Год:</strong> @movie.Year | <strong>Жанр:</strong> @movie.Genre
+                    </p>
+                </div>
+                <form method="post">
+                    <input type="hidden" name="title" value="@movie.Title" />
+                    <button type="submit" asp-page-handler="RemoveFromFavorites"
+                            style="background-color: #dc3545; color: white; border: none;
+                                   padding: 8px 15px; border-radius: 5px; cursor: pointer;">
+                        ❌ Удалить
+                    </button>
+                </form>
+            </div>
+        }
+    </div>
+}
